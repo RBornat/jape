@@ -1,11 +1,14 @@
-(This is out of date: update soon. RB 2091/06/19)
+(This is out of date: update soon. RB 20/06/19)
+Updated: November 21, 2026. BS
 
 If you are planning to BUILD an installation (most people don't need to)
-then read CommonBuildResources/INSTALLATIONBUILDING first.
+then read CommonBuildResources/*/*.md
 
-MacOSX builders can go straight to MacOSX/README_BUILD_MACOS.html. You
-might wonder why that text used to be in .rtf form. So did I.
+MacOSX builders can go straight to MacOSX/README_BUILD_MACOS.md. 
 
+
+=============== STOP READING HERE ==============
+[relevant to a superannuated method of building Windows Jape]
 Bernard -> Bernard: on Spartacus you can build the GUI in Linux, then
 switch to the Win7 VM to do the engine build before building
 the distribution jar. I've not bothered to automate the entire

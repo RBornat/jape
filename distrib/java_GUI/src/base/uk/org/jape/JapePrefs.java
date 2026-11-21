@@ -39,7 +39,7 @@ public class JapePrefs {
                         SelectionColour         = Color.red,
                         SeparatorColour         = Color.gray,
                         TextColour              = Color.black,
-                        TextSelectionColour     = Color.yellow,
+                        TextSelectionColour     = Color.green,
                         WorldColour             = Color.black,
                         FormulaDragHighlightColour 
                                                 = Color.blue,
