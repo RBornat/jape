@@ -1,6 +1,4 @@
 ﻿/*
-        $Id$
-        FONT{kontt-14}
 
 This theory was derived automatically from the latex source text
 of part of the paper ``Animating Operational Semantics
@@ -12,7 +10,7 @@ discursive account of the theory is given in that paper.
         CLASS   FORMULA  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
         CLASS   NUMBER   num
         LEFTFIX 20 λ •
-        INFIX   1T → →*
+        INFIX   1T → ⇛
         INFIX   100T =
         INFIX   200T +
         PREFIX  1000 ~
@@ -31,23 +29,23 @@ discursive account of the theory is given in that paper.
         RULE  AddL   FROM ⊢ E1→E1' INFER ⊢ E1+E2 → E1'+E2
         RULE  AddR   FROM ⊢ E2→E2' INFER ⊢ E1+E2 → E1+E2'
         SEPARATOR
-        RULE Transitive  FROM  ⊢ A→*B AND ⊢ B→*C INFER ⊢ A→*C
-        RULE Step        FROM  ⊢ A→B INFER ⊢ A→*B
-        RULE Identity    INFER ⊢ A→*A
+        RULE Transitive  FROM  ⊢ A⇛B AND ⊢ B⇛C INFER ⊢ A⇛C
+        RULE Step        FROM  ⊢ A→B INFER ⊢ A⇛B
+        RULE Identity    INFER ⊢ A⇛A
     END
     TACTIC Add()    IS (LAYOUT "Add" () Addition (LAYOUT "" () EVALUATE))
     RULE   Addition IS FROM  ⊢ "ADD"(T1, T2, T3, (~)) INFER  ⊢ T1+T2→T3
        CONJECTUREPANEL "Structural Semantics"
         THEOREMS AdHoc
-        ARE ⊢ let f = (λ x • x) in f f 1 →* _T
-        AND ⊢ (1+2)+(3+1)→*_T
-        AND ⊢ (1+2)+(~4)→*_T
-        AND ⊢ let x = 1+2 in x+x →*_T
+        ARE ⊢ let f = (λ x • x) in f f 1 ⇛ _T
+        AND ⊢ (1+2)+(3+1)⇛_T
+        AND ⊢ (1+2)+(~4)⇛_T
+        AND ⊢ let x = 1+2 in x+x ⇛_T
         AND ⊢ let c = (λ f • λ g • λ a • f(g a)) in
-              let f = (λ a • a) in c f f →* _T
-        AND ⊢ let g = (λ f • f f) in g g →* _T
+              let f = (λ a • a) in c f f ⇛ _T
+        AND ⊢ let g = (λ f • f f) in g g ⇛ _T
         AND ⊢ let g = (λ f • f f) in
-              let k = (λ a • λ b • a) in k 2 (g g) →* _T
+              let k = (λ a • λ b • a) in k 2 (g g) ⇛ _T
         END
     END
      MENU Edit
@@ -60,12 +58,12 @@ discursive account of the theory is given in that paper.
         CHECKBOX  showallprovisos "Show all provisos" INITIALLY true
      END
     TACTIC TransitiveStep(rule)
-    (WHEN (LETGOAL (_E →* _T) Transitive (LAYOUT "%h" () Step rule))
+    (WHEN (LETGOAL (_E ⇛ _T) Transitive (LAYOUT "%h" () Step rule))
           (LETGOAL (_E →  _T) rule))
     TACTIC Finished()
-    (WHEN (LETGOAL (_num        →* _T) Identity)
-          (LETGOAL (~ _num      →* _T) Identity)
-          (LETGOAL ((λ _x • _E) →* _T) Identity))
+    (WHEN (LETGOAL (_num        ⇛ _T) Identity)
+          (LETGOAL (~ _num      ⇛ _T) Identity)
+          (LETGOAL ((λ _x • _E) ⇛ _T) Identity))
     CONJECTUREPANEL "Structural Semantics"
          BUTTON Beta      IS apply TransitiveStep Beta
          BUTTON Let       IS apply TransitiveStep Let
@@ -109,28 +107,35 @@ discursive account of the theory is given in that paper.
            (LETUNIFY _x          expr tactic)
            othertactic)
     TACTIC RepeatStep(tactic)
-    (WHEN (LETGOAL (_num        →* _T) Identity)
-          (LETGOAL (~ _num      →* _T) Identity)
-          (LETGOAL ((λ _x•_E)   →* _T) Identity)
+    (WHEN (LETGOAL (_num        ⇛ _T) Identity)
+          (LETGOAL (~ _num      ⇛ _T) Identity)
+          (LETGOAL ((λ _x•_E)   ⇛ _T) Identity)
           (SEQ (TransitiveStep tactic) (RepeatStep tactic)))
 
     TACTIC SingleStep(tactic)
-    (WHEN (LETGOAL (_num        →* _T) Identity)
-          (LETGOAL (~ _num      →* _T) Identity)
-          (LETGOAL ((λ _x•_E)   →* _T) Identity)
+    (WHEN (LETGOAL (_num        ⇛ _T) Identity)
+          (LETGOAL (~ _num      ⇛ _T) Identity)
+          (LETGOAL ((λ _x•_E)   ⇛ _T) Identity)
           (TransitiveStep tactic))
 
     CONJECTUREPANEL "Structural Semantics"
        BUTTON Step    IS apply SingleStep oneSmallStep
        BUTTON "Step*" IS apply RepeatStep oneSmallStep
     END
-    
+
+/*
    RULES Apply ARE
      INFER (λ x • E') E → E'[E/x]
    AND
      FROM  F → F'
      INFER F E → F' E
    END
+*/
+
+   TACTIC Apply IS (ALT Beta Rator)
+   RULE BETA  IS INFER (λ x • E') E → E'[E/x]
+   RULE RATOR IS FROM  F → F' INFER F E → F' E
+   
    RULES Arith ARE
      FROM   "ADD"(num1, num2, K, (~))
      INFER  num1 + num2 → K
@@ -235,15 +240,15 @@ discursive account of the theory is given in that paper.
        RULE  Application
        FROM            Env ⊢ F ⇒ ⟦λ x • E, Env'⟧
        AND             Env ⊢ A ⇒ V
-       AND  Env' ⊕ (x==V) ⊢ E ⇒ V'
+       AND  Env' ⊕ (x ↦ V) ⊢ E ⇒ V'
        INFER           Env ⊢ F A ⇒ V'
 
        RULE  Block
        FROM            Env ⊢ A ⇒ V
-       AND   Env ⊕ (x==V) ⊢ E ⇒ V'
+       AND   Env ⊕ (x ↦ V) ⊢ E ⇒ V'
        INFER           Env ⊢ let x=A in E ⇒ V'
        RULE   TopLevel
-       FROM   ▪ ⊢ E ⇒ V
+       FROM   ϕ ⊢ E ⇒ V
        INFER     ⊢ E ⇒ V
 
        SEPARATOR

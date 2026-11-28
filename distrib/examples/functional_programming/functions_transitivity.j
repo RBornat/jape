@@ -25,8 +25,12 @@ CONJECTUREPANEL Conjectures
     BUTTON  "Flatten RHS"   IS apply FlattenRHS
     BUTTON  "Unfold LHS"    IS apply UnfoldL COMMAND
     BUTTON  "Unfold RHS"    IS apply UnfoldR COMMAND
-    BUTTON  "Fold LHS"  IS apply FoldL   COMMAND
-    BUTTON  "Fold RHS"  IS apply FoldR   COMMAND
+    BUTTON  "Fold LHS"      IS apply FoldL   COMMAND
+    BUTTON  "Fold RHS"      IS apply FoldR   COMMAND
+
+    BUTTON  "F(_)=G(_)"     IS apply ext
+    BUTTON  "F(_,_)=G(_,_)" IS apply ext2
+    BUTTON  "Induction"     IS apply "list induction tactic"
     
     /* The Jape engine gets the feedback wrong for CHECKBOXES in panels
     CHECKBOX  hidetransitivity

@@ -7,13 +7,13 @@
         $Id$
 */
         CLASS FORMULA  map
-        CONSTANT   ▪ ⊥
-        INFIX   5L ==
+        CONSTANT   ϕ ⊥
+        INFIX   5L ↦
         INFIX   3L ⊕
         RULES Map WHERE  y NOTIN x
-        ARE   ⊢  ▪(x) = ⊥
-        AND   ⊢  (x==V)  x = V
-        AND   ⊢  (x==V)  y = ⊥
+        ARE   ⊢  ϕ(x) = ⊥
+        AND   ⊢  (x↦V)  x = V
+        AND   ⊢  (x↦V)  y = ⊥
         END
         RULES Select  /*WHERE W NOTIN ⊥*/
         ARE INFER⊢ V ⊕ ⊥ = V
@@ -26,11 +26,11 @@
         INFER ⊢ (map⊕map') x = X
     TACTIC Lookup IS
     (ALT Map (SEQ "⊕" Lookup Lookup Select))
-    RULE  Update0  ⊢ (▪⊕(x==V)) = (▪⊕(x==V))
-    RULE  Update1  ⊢ (map⊕(x==W)⊕(x==V)) = (map⊕(x==V))
+    RULE  Update0  ⊢ (ϕ⊕(x↦V)) = (ϕ⊕(x↦V))
+    RULE  Update1  ⊢ (map⊕(x↦W)⊕(x↦V)) = (map⊕(x↦V))
     RULE  Update2
-    FROM  ⊢ (map⊕(x==V)) = map'
-    INFER ⊢ (map⊕(y==W)⊕(x==V)) = (map'⊕(y==W))
+    FROM  ⊢ (map⊕(x↦V)) = map'
+    INFER ⊢ (map⊕(y↦W)⊕(x↦V)) = (map'⊕(y↦W))
 
     TACTIC Update IS (ALT  Update0 Update1 (SEQ Update2 (PROVE Update)))
 /*
@@ -40,18 +40,18 @@ CONJECTUREPANEL Environments
  BUTTON "Select"  IS apply Select
  BUTTON "Update"  IS apply Update
  THEOREMS environments ARE
-      ⊢ ▪  x = _T
- AND  ⊢ (x==3 ⊕ ▪)   x = _T
- AND  ⊢ (x==3 ⊕ y==4) x = _T
- AND  ⊢ (y==3 ⊕ x==4) x = _T
- AND  ⊢ ((y==3 ⊕ x==4) ⊕ (a==3 ⊕ b==4)) a = _T
- AND  ⊢ ((y==3 ⊕ x==4) ⊕ (a==3 ⊕ b==4)) b = _T
- AND  ⊢ ((y==3 ⊕ x==4) ⊕ (a==3 ⊕ b==4)) y = _T
- AND  ⊢ ((w==3 ⊕ x==4) ⊕ (a==3 ⊕ b==4) ⊕ (y==3 ⊕ x==4) ⊕ (a==3 ⊕ b==4)) w = _T
- AND  ⊢ (w==3 ⊕ x==4 ⊕ a==3 ⊕ b==4 ⊕ y==3 ⊕ x==4 ⊕ a==3 ⊕ b==4) w = _T
- AND  ⊢ (x==4 ⊕  w==(3 ⊥) ⊕ x==4 ⊕ a==3 ⊕ b==4 ⊕ y==3 ⊕ x==4 ⊕ a==3 ⊕ b==4) w = _T
- AND  ⊢ (▪ ⊕ (x==3) ⊕ (y==4) ⊕ (z==5) ⊕ (x==6)) = _T
- AND  ⊢ (▪ ⊕ (x==3) ⊕ (y==4) ⊕ (z==5) ⊕ (p==6)) = _T
+      ⊢ ϕ  x = _T
+ AND  ⊢ (x↦3 ⊕ ϕ)   x = _T
+ AND  ⊢ (x↦3 ⊕ y↦4) x = _T
+ AND  ⊢ (y↦3 ⊕ x↦4) x = _T
+ AND  ⊢ ((y↦3 ⊕ x↦4) ⊕ (a↦3 ⊕ b↦4)) a = _T
+ AND  ⊢ ((y↦3 ⊕ x↦4) ⊕ (a↦3 ⊕ b↦4)) b = _T
+ AND  ⊢ ((y↦3 ⊕ x↦4) ⊕ (a↦3 ⊕ b↦4)) y = _T
+ AND  ⊢ ((w↦3 ⊕ x↦4) ⊕ (a↦3 ⊕ b↦4) ⊕ (y↦3 ⊕ x↦4) ⊕ (a↦3 ⊕ b↦4)) w = _T
+ AND  ⊢ (w↦3 ⊕ x↦4 ⊕ a↦3 ⊕ b↦4 ⊕ y↦3 ⊕ x↦4 ⊕ a↦3 ⊕ b↦4) w = _T
+ AND  ⊢ (x↦4 ⊕  w↦(3 ⊥) ⊕ x↦4 ⊕ a↦3 ⊕ b↦4 ⊕ y↦3 ⊕ x↦4 ⊕ a↦3 ⊕ b↦4) w = _T
+ AND  ⊢ (ϕ ⊕ (x↦3) ⊕ (y↦4) ⊕ (z↦5) ⊕ (x↦6)) = _T
+ AND  ⊢ (ϕ ⊕ (x↦3) ⊕ (y↦4) ⊕ (z↦5) ⊕ (p↦6)) = _T
  END
 END
 */

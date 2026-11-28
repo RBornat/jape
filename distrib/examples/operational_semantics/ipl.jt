@@ -1,21 +1,17 @@
 ﻿/*
-        $Id$
-        FONT{kontt-14}
 
-This theory was derived automatically from the latex source text
+This theory was originally derived automatically from the latex source text
 of part of the paper ``Animating Operational Semantics
 with Jape'' by Bernard Sufrin and Richard Bornat (April 1998). A
-discursive account of the theory is given in that paper.
+discursive account of the theory was given in that paper.
+
+In November 2026 Bernard edited a few of the symbols heein, better to reflect
+the fact that Jape can now work with the complete gamut of Unicode symbols.
 
 */
     /************* Explained in the Lambda section of the paper *************/
-    CLASS   VARIABLE a b c d e f g h i j k l m n o p q r s t u v w x y z
-    CLASS   FORMULA  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
-    SEQUENT IS LIST ⊢ FORMULA
-    SUBSTFIX 500000 [ S / s ]
-
-    INITIALISE outerassumptionword "Environment"
-    INITIALISE innerassumptionword "Environment"
+USE "iplsyntax.j"
+USE "mapping.j"
 
     MENU Edit
      RADIOBUTTON displaystyle
@@ -28,21 +24,9 @@ discursive account of the theory is given in that paper.
     END
 
     /************************************************************************/
-    CLASS    CONSTANT k
-    CONSTANT √ .
-    INFIX    40R ;
-    INFIX    50T :=
-    INFIX    60R ? : ⊗
-    INFIX    100T =
-    INFIX    200T + -
-    PREFIX   1000 ~
-    USE      "mapping.j"
-    INFIX   1T →
-    LEFTFIX 2  ⟦ ⟧
-     INFIX 1T →*
-     RULE Step        FROM  ⊢ ⟦E⟧S→⟦E'⟧S' INFER ⊢ ⟦E⟧S→*⟦E'⟧S'
-     RULE Transitive  FROM  ⊢ ⟦E⟧S→*⟦E'⟧S' AND ⊢ ⟦E'⟧S'→*⟦E''⟧S'' INFER ⊢⟦E⟧S→*⟦E''⟧S''
-     RULE Identity    INFER ⊢ ⟦E⟧S→*⟦E⟧S
+     RULE Step        FROM  ⊢ ⟦E⟧S→⟦E'⟧S' INFER ⊢ ⟦E⟧S ⟿ ⟦E'⟧S'
+     RULE Transitive  FROM  ⊢ ⟦E⟧S ⟿ ⟦E'⟧S' AND ⊢ ⟦E'⟧S' ⟿ ⟦E''⟧S'' INFER ⊢⟦E⟧S ⟿ ⟦E''⟧S''
+     RULE Identity    INFER ⊢ ⟦E⟧S ⟿ ⟦E⟧S
     TRANSITIVE RULE Transitive
     REFLEXIVE  RULE Identity
     MENU Edit
@@ -57,22 +41,24 @@ discursive account of the theory is given in that paper.
       RULE ":=0"
       FROM    ⟦E⟧     S → ⟦E'⟧    S'
       INFER   ⟦x:=E⟧  S → ⟦x:=E'⟧ S'
+
       RULES ":=1"
-      FROM  (S⊕(x==k)) = S'
-      INFER ⟦x:=k⟧    S → ⟦√⟧ S'
+      FROM  (S⊕(x ↦k)) = S'
+      INFER ⟦x:=k⟧    S → ⟦✓⟧ S'
       AND
-      FROM  (S⊕(x==(~k))) = S'
-      INFER ⟦x:=(~k)⟧ S → ⟦√⟧ S'
+
+      FROM  (S⊕(x ↦ (~k))) = S'
+      INFER ⟦x:=(~k)⟧ S → ⟦✓⟧ S'
       END
       RULE ";0"
       FROM    ⟦E⟧   S → ⟦E'⟧   S'
       INFER   ⟦E;F⟧ S → ⟦E';F⟧ S'
 
       RULE ";1"
-      INFER   ⟦√;F⟧ S → ⟦F⟧ S
+      INFER   ⟦✓;F⟧ S → ⟦F⟧ S
 
       RULE "⊗"
-      INFER ⟦E1⊗E2⟧ S → ⟦E1?(E2; E1⊗E2):√⟧ S
+      INFER ⟦E1⊗E2⟧ S → ⟦E1?(E2; E1⊗E2):✓⟧ S
 
       RULE "?0"
       FROM  ⟦E1⟧       S → ⟦E1'⟧ S'
@@ -85,6 +71,7 @@ discursive account of the theory is given in that paper.
       AND
       INFER ⟦~k?E2:E3⟧ S → ⟦E2⟧ S
       END
+      
       RULES  "+"
       FROM  ⟦F⟧   S → ⟦F'⟧   S'
       INFER ⟦k+F⟧ S → ⟦k+F'⟧ S'
@@ -129,25 +116,25 @@ discursive account of the theory is given in that paper.
     TACTIC OneStep()
     (ALT
          (WHEN (LETGOAL (⟦_E ⟧_S →  ⟦_E'⟧_S') SmallStep)
-               (LETGOAL (⟦ _k⟧_S →* _T) Identity)
-               (LETGOAL (⟦~_k⟧_S →* _T) Identity)
-               (LETGOAL (⟦√  ⟧_S →* _T) Identity)
-               (LETGOAL (⟦_E ⟧_S →* ⟦_E'⟧_S') Transitive (LAYOUT "%h" () Step SmallStep))))
+               (LETGOAL (⟦ _k⟧_S  ⟿  _T) Identity)
+               (LETGOAL (⟦~_k⟧_S  ⟿  _T) Identity)
+               (LETGOAL (⟦✓  ⟧_S  ⟿  _T) Identity)
+               (LETGOAL (⟦_E ⟧_S  ⟿  ⟦_E'⟧_S') Transitive (LAYOUT "%h" () Step SmallStep))))
     TACTIC Steps()
     (ALT
-         (WHEN (LETGOAL (⟦ _k⟧_S →* _T) Identity)
-               (LETGOAL (⟦~_k⟧_S →* _T) Identity)
-               (LETGOAL (⟦√  ⟧_S →* _T) Identity)
+         (WHEN (LETGOAL (⟦ _k⟧_S  ⟿  _T) Identity)
+               (LETGOAL (⟦~_k⟧_S  ⟿  _T) Identity)
+               (LETGOAL (⟦✓  ⟧_S  ⟿  _T) Identity)
                (SEQ OneStep Steps)))
     CONJECTUREPANEL "Small Step Execution"
       BUTTON "Step" IS apply OneStep
       BUTTON "Steps" IS apply Steps
-      THEOREMS SmallStepTheorems
-      ARE ⟦x:=3⟧ ▪                              →* ⟦_E⟧ _S
-      AND ⟦y:=3; x:=y⟧ ▪                        →* ⟦_E⟧ _S
-      AND ⟦y:=x+3; x:=y⟧ (▪⊕(x==4))             →* ⟦_E⟧ _S
-      AND ⟦y:=3; x:=y; z:=x+y⟧ ▪                →* ⟦_E⟧ _S
-      AND ⟦t:=x; x:=y; y:=t⟧(▪⊕(x==k1)⊕(y==k2)) →* ⟦_E⟧ _S
-      AND ⟦x:=2; y:=4; x⊗(x:=x-1; y:=y+y)⟧ ▪    →* ⟦_E⟧ _S
+      THEOREMS SmallStepTheorems 
+      ARE ⟦x:=3⟧ ϕ                               ⟿  ⟦_E⟧ _S
+      AND  ⟦y:=3; x:=y⟧ ϕ                         ⟿  ⟦_E⟧ _S
+      AND ⟦y:=x+3; x:=y⟧ (ϕ⊕(x ↦ 4))              ⟿  ⟦_E⟧ _S
+      AND ⟦y:=3; x:=y; z:=x+y⟧ ϕ                 ⟿  ⟦_E⟧ _S
+      AND ⟦t:=x; x:=y; y:=t⟧(ϕ⊕(x ↦ k1)⊕(y ↦ k2))  ⟿  ⟦_E⟧ _S
+      AND ⟦x:=2; y:=4; x⊗(x:=x-1; y:=y+y)⟧ ϕ     ⟿  ⟦_E⟧ _S
       END
     END

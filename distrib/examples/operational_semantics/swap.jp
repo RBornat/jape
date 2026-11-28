@@ -1,0 +1,25 @@
+﻿CONJECTUREPANEL "Small Step Execution"
+CURRENTPROOF "⟦y:=3;x:=y⟧ϕ⟿⟦_E⟧_S"
+INFER ⟦y:=3;x:=y⟧ϕ⟿⟦✓⟧(ϕ⊕(x↦3))⊕(y↦3)
+FORMULAE
+0 ✓,
+1 (ϕ⊕(x↦3))⊕(y↦3),
+2 3,
+3 x,
+4 ϕ,
+5 (ϕ⊕(x↦3)),
+6 y,
+7 ϕ⊕(y↦3),
+8 ((ϕ⊕(x↦3))⊕(y↦3)),
+9 x:=3,
+10 ⊥,
+11 (y),
+12 y↦3,
+13 x:=y,
+14 ✓;x:=y,
+15 (ϕ⊕(y↦3)),
+16 y:=3,
+17 y:=3;x:=y 
+IS
+SEQ (Transitive[17,14,0,4,15,1/E,E',E'',S,S',S'']) (LAYOUT "%h" () (Step[17,14,4,15/E,E',S,S']) (";0"[16,0,13,4,15/E,E',F,S,S']) (LAYOUT ":=1" () (":=1'0"[4,15,2,6/S,S',k,x]) (Update0[2,6/V,x]))) (Transitive[14,13,0,7,7,1/E,E',E'',S,S',S'']) (LAYOUT "%h" () (Step[14,13,7,7/E,E',S,S']) (";1"[13,7/F,S])) (Transitive[13,9,0,7,7,1/E,E',E'',S,S',S'']) (LAYOUT "%h" () (Step[13,9,7,7/E,E',S,S']) (":=0"[6,2,7,7,3/E,E',S,S',x]) (LAYOUT "Var" () (Var[7,2,6/S,V,x]) ("⊕"[2,10,2,4,12,6/V,W,X,map,map',x]) (Map'1[2,6/V,x]) (Map'0[11/x]) (Select'1[10,2/V,W]))) (Transitive[9,0,0,7,8,1/E,E',E'',S,S',S'']) (LAYOUT "%h" () (Step[9,0,7,8/E,E',S,S']) (LAYOUT ":=1" () (":=1'0"[7,8,2,3/S,S',k,x]) (Update2[2,2,4,5,3,6/V,W,map,map',x,y]) (Update0[2,3/V,x]))) (Identity[0,1/E,S])
+END
